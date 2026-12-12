@@ -1,0 +1,88 @@
+site_name: reflexion ドキュメント
+site_description: flexiWAN 互換の管理・エッジスタックを Rust で再実装した reflexion のドキュメント。
+site_url: https://irino.github.io/reflexion-docs/ja/
+repo_url: https://github.com/irino/reflexion
+docs_dir: docs-ja
+site_dir: site/ja
+theme:
+  name: material
+  language: ja
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+markdown_extensions:
+  - tables
+  - fenced_code
+  - toc:
+      permalink: true
+extra:
+  alternate:
+    - name: English
+      link: https://irino.github.io/reflexion-docs/
+      lang: en
+    - name: 日本語
+      link: https://irino.github.io/reflexion-docs/ja/
+      lang: ja
+nav:
+  - ホーム: index.md
+  - 概要:
+      - はじめに: overview/getting-started.md
+      - クイックスタート: overview/quick-start.md
+      - アーキテクチャ: overview/architecture.md
+      - 機能概要: overview/features.md
+      - 互換性: overview/compatibility.md
+      - セキュリティ方針と報告: overview/security.md
+      - オープンソースとライセンス: overview/open-source.md
+  - インストール:
+      - システム要件: installation/system-requirements.md
+      - 対応プラットフォーム: installation/platforms.md
+      - 入手とインストール: installation/getting-and-installing.md
+  - flexiEdge UI:
+      - 概要: flexiedge-ui/overview.md
+  - 管理:
+      - ログイン: management/login.md
+      - アカウントとユーザー管理: management/users.md
+      - アカウント: management/accounts.md
+      - 初期セットアップ: management/initial-setup.md
+      - デバイス設定: management/device-configuration.md
+      - デバイスの各種設定: management/device-settings.md
+      - デバイスアクション: management/device-actions.md
+      - ルーティング: management/routing.md
+      - トンネル: management/tunnels.md
+      - トラフィックとアプリケーション識別: management/traffic-identification.md
+      - ファイアウォール: management/firewall.md
+      - LAN NAT: management/lan-nat.md
+      - リンクモニタ: management/link-monitors.md
+      - Edge Loopback: management/edge-loopback.md
+      - パスラベル: management/path-labels.md
+      - 経路選択（multilink）: management/path-selection.md
+      - QoS（サービス品質）: management/qos.md
+      - IPsec ピアリング: management/ipsec-peering.md
+      - 高可用性: management/high-availability.md
+      - 通知: management/notifications.md
+      - 請求: management/billing.md
+      - ダッシュボード: management/dashboards.md
+      - ネットワークヒーリング: management/network-healing.md
+      - デバイスアップグレード: management/device-upgrade.md
+  - ガイド:
+      - ベアメタル / VM インストール: guides/baremetal-vm.md
+      - マルチコアの有効化: guides/multicore.md
+      - 手動インストール: guides/manual-installation.md
+      - Ubuntu のインストール: guides/installing-ubuntu.md
+      - 運用: guides/operations.md
+  - ユースケース:
+      - 概要: usecases/overview.md
+      - 接続性: usecases/connectivity.md
+  - アプリケーション:
+      - アプリストア: applications/app-store.md
+      - Remote Worker VPN: applications/remote-worker-vpn.md
+  - API:
+      - Northbound API: api/northbound.md
+  - トラブルシューティング:
+      - 概要: troubleshoot/overview.md
+      - 詳細設定: troubleshoot/advanced.md
+      - Agent サービスと CLI: troubleshoot/agent-service.md
+      - 設定とログ: troubleshoot/configuration-and-logs.md
+      - 接続回復: troubleshoot/connection-recovery.md

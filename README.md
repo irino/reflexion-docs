@@ -2,9 +2,13 @@
 
 The user/operator documentation for **reflexion** (the Rust
 reimplementation of the flexiWAN-compatible management and edge
-stack), written in English and built with
+stack), written in English and Japanese and built with
 [MkDocs](https://www.mkdocs.org/) + the
 [Material](https://squidfunk.github.io/mkdocs-material/) theme.
+The English site is published at
+<https://irino.github.io/reflexion-docs/> and the Japanese site
+at <https://irino.github.io/reflexion-docs/ja/>; each has a
+language switcher linking to the other.
 
 The pages describe what reflexion actually implements. Where
 the original flexiWAN documentation covers a feature reflexion
@@ -16,10 +20,17 @@ repository).
 
 ## Layout
 
-- `docs/` — the Markdown sources (the site content), including
-  `docs/assets/images/` demo-data screenshots reused from the
-  main repository.
-- `mkdocs.yml` — site configuration and navigation.
+- `docs/` — the English Markdown sources (the site content),
+  including `docs/assets/images/` demo-data screenshots reused
+  from the main repository.
+- `docs-ja/` — the Japanese translation, mirroring the `docs/`
+  tree page for page (including its own copy of the screenshots
+  under `docs-ja/assets/images/`). Keep the two trees in step:
+  a content change lands in both languages.
+- `mkdocs.yml` — English site configuration and navigation
+  (builds into `site/`).
+- `mkdocs.ja.yml` — Japanese site configuration and navigation
+  (builds into `site/ja/`).
 - `COVERAGE.md` — coverage table against the flexiWAN docs
   (not part of the published site).
 - `.github/workflows/deploy.yml` — builds and publishes the
@@ -31,8 +42,12 @@ repository).
 python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
-mkdocs serve      # preview at http://127.0.0.1:8000
-mkdocs build --strict  # static site into site/
+mkdocs serve      # preview English at http://127.0.0.1:8000
+mkdocs serve -f mkdocs.ja.yml  # preview Japanese
+# Build both, in this order (the Japanese build writes into
+# site/ja/ inside the English output):
+mkdocs build --strict -f mkdocs.yml
+mkdocs build --strict -f mkdocs.ja.yml
 ```
 
 ## Publish on GitHub Pages (first time)

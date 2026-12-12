@@ -1,5 +1,6 @@
 site_name: reflexion documentation
 site_description: Documentation for reflexion, the Rust reimplementation of the flexiWAN-compatible management and edge stack.
+site_url: https://irino.github.io/reflexion-docs/
 repo_url: https://github.com/irino/reflexion
 docs_dir: docs
 site_dir: site
@@ -10,6 +11,14 @@ theme:
     - navigation.top
     - search.suggest
     - content.code.copy
+extra:
+  alternate:
+    - name: English
+      link: https://irino.github.io/reflexion-docs/
+      lang: en
+    - name: 日本語
+      link: https://irino.github.io/reflexion-docs/ja/
+      lang: ja
 markdown_extensions:
   - tables
   - fenced_code

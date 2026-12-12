@@ -2,6 +2,13 @@
 
 Compiled 2026-12-05; refreshed 2026-12-12 against the main repository at patch #81. This file is **not** part of the published site.
 
+The site is bilingual: the English pages under `docs/` are the
+source of truth for this coverage table, and `docs-ja/` carries a
+page-for-page Japanese translation published under `/ja/`
+(second MkDocs config `mkdocs.ja.yml`). Coverage statuses below
+apply to both languages; a page counts as documented only when
+both trees carry it.
+
 Method and honesty notes:
 
 - The walk enumerated the flexiWAN documentation navigation for
