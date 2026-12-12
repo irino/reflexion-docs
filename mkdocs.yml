@@ -1,0 +1,78 @@
+site_name: reflexion documentation
+site_description: Documentation for reflexion, the Rust reimplementation of the flexiWAN-compatible management and edge stack.
+repo_url: https://github.com/irino/reflexion
+docs_dir: docs
+site_dir: site
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+markdown_extensions:
+  - tables
+  - fenced_code
+  - toc:
+      permalink: true
+nav:
+  - Home: index.md
+  - Overview:
+      - Getting started: overview/getting-started.md
+      - Quick start: overview/quick-start.md
+      - Architecture: overview/architecture.md
+      - Feature overview: overview/features.md
+      - Compatibility: overview/compatibility.md
+      - Security posture and reporting: overview/security.md
+      - Open source and licensing: overview/open-source.md
+  - Installation:
+      - System requirements: installation/system-requirements.md
+      - Supported platforms: installation/platforms.md
+      - Getting and installing: installation/getting-and-installing.md
+  - flexiEdge UI:
+      - Overview: flexiedge-ui/overview.md
+  - Management:
+      - Logging in: management/login.md
+      - Account and users management: management/users.md
+      - Accounts: management/accounts.md
+      - Initial setup: management/initial-setup.md
+      - Device configuration: management/device-configuration.md
+      - Device settings: management/device-settings.md
+      - Device actions: management/device-actions.md
+      - Routing: management/routing.md
+      - Tunnels: management/tunnels.md
+      - Traffic and application identification: management/traffic-identification.md
+      - Firewall: management/firewall.md
+      - LAN NAT: management/lan-nat.md
+      - Link monitors: management/link-monitors.md
+      - Edge Loopback: management/edge-loopback.md
+      - Path labels: management/path-labels.md
+      - Path selection (multilink): management/path-selection.md
+      - Quality of Service: management/qos.md
+      - IPsec peering: management/ipsec-peering.md
+      - High availability: management/high-availability.md
+      - Notifications: management/notifications.md
+      - Billing: management/billing.md
+      - Dashboards: management/dashboards.md
+      - Network healing: management/network-healing.md
+      - Device upgrade: management/device-upgrade.md
+  - Guides:
+      - Baremetal / VM installation: guides/baremetal-vm.md
+      - Enabling multi-core: guides/multicore.md
+      - Manual installation: guides/manual-installation.md
+      - Installing Ubuntu: guides/installing-ubuntu.md
+      - Operations: guides/operations.md
+  - Use cases:
+      - Overview: usecases/overview.md
+      - Connectivity: usecases/connectivity.md
+  - Applications:
+      - App store: applications/app-store.md
+      - Remote Worker VPN: applications/remote-worker-vpn.md
+  - API:
+      - Northbound API: api/northbound.md
+  - Troubleshoot:
+      - Overview: troubleshoot/overview.md
+      - Advanced: troubleshoot/advanced.md
+      - Agent service and CLI: troubleshoot/agent-service.md
+      - Configuration and logs: troubleshoot/configuration-and-logs.md
+      - Connection recovery: troubleshoot/connection-recovery.md
