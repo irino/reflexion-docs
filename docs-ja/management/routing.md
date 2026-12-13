@@ -23,6 +23,13 @@ linux-cpがカーネルFIBをVPPへミラーリングします。
   FRRのノブを表現できない場合（たとえばsend-community、
   keepalive、multipath-relax、カスタム行）、プランはそれを
   注記に記録します。
+- **SRv6**: カーネル／cradleプレーンではzebra-rs自身のモデルで
+  ネイティブです。VPPプレーンではピン留めlinux-cpが
+  `encap seg6` 経路を変換できないため（プラグインにseg6処理が
+  ありません）、agentはapplyごとにカーネルFIBを検査し、変換
+  できないプレフィックスを名指しして警告します。黙って落とす
+  ことはしません。locator/SIDフィールドを持つverbは無いため、
+  verbレベルのSRv6設計は要件待ちです。
 
 検証ステータス: 生成されたFRRテキストは `vtysh -C` の
 構文受理を通過しています。静的ルートについてのzebra-rs YAMLは

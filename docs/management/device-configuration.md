@@ -3,13 +3,28 @@
 A device's configuration is the set of resources the frontend
 stores for it — interfaces, tunnels, routes, policies — and
 **Apply** turns that stored state into a `sync-device` job:
-the backend sends the device its request set over the channel,
-the agent translates it into an EdgePlan for the selected
-control/data planes, the sync engine converges desired vs
-applied state through the physical applier, and on success the
-backend records the job as completed and bumps the device's
-configuration version. A failed delta is rolled back by
-re-applying the previous plan; full sync is the escalation.
+the backend generates the full data-plane request set from the
+stored configuration (device configuration, tunnels, multilink,
+firewall, LAN NAT, QoS, traffic identification, applications,
+VRRP, healing) and sends it over the channel; anything it
+cannot translate fails the apply explicitly before the device
+is contacted, and shapes with no agent verb are counted in the
+apply notes rather than dropped. The agent translates the set
+into an EdgePlan for the selected control/data planes, the
+sync engine converges desired vs applied state through the
+physical applier, and on success the backend records the job
+as completed and bumps the device's configuration version. A
+failed delta is rolled back by re-applying the previous plan;
+full sync replaces the old plan and retracts state only the
+old plan had. Retraction is idempotent and in reverse order,
+and a route that would resolve via the management interface
+is refused — data-plane routes never leak onto the management
+path. On the kernel-family planes a routed configuration
+enables IPv4/IPv6 forwarding (the agent owns the runtime
+sysctl values while the plan requires them and restores the
+prior values on retraction; the Edge Ansible renders the
+persistent baseline), interface `addr6` is applied, and LAN
+subnets are masqueraded out of NAT-enabled WAN interfaces.
 
 Configuration areas, each with its own page in this section:
 [Routing](routing.md), [Tunnels](tunnels.md),
@@ -44,6 +59,9 @@ data).*
 The validation boundary applies to the whole section: model,
 translation, sync and applier mechanics are implemented and
 tested, and the agent has registered and applied configuration
-on the maintainer's VM, but forwarding under real traffic is
-Phase 6 work. Pages say so where live behaviour is the missing
-step.
+on the maintainer's VM. The first Phase 6 tranche nevertheless
+passed zero sub-entries — management apply at that point
+generated no requests at all — and although that and the other
+tranche findings are fixed in code, the re-validation tranche
+has not run. Forwarding under real traffic remains unproven;
+pages say so where live behaviour is the missing step.

@@ -28,5 +28,15 @@ still Phase 6:
   on the VPP planes the VPP ikev2 plugin — check which form the
   selected plane renders before debugging (see
   [IPsec peering](../management/ipsec-peering.md)). VPP packet
-  traces and zebra-rs BGP status are not yet live device reads;
-  use the host tools above for those.
+  traces and zebra-rs BGP status are implemented device reads
+  (bounded trace capture, off unless requested); their live
+  re-test is Phase 6 work, so keep the host tools above as the
+  cross-check.
+- **Plane switching**: re-running the Edge Ansible with a
+  different data/control plane converges exclusivity — the
+  previously installed VPP (or the other routing daemon) is
+  stopped and disabled, so linux-cp and cradle-tee never
+  program the edge at the same time. On VPP + zebra-rs, an
+  apply warning naming `encap seg6` prefixes means linux-cp
+  cannot convert those SRv6 routes into VPP; use the cradle
+  plane for SRv6.

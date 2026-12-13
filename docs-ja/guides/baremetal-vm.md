@@ -18,9 +18,19 @@ playbook は起動順に、VPP (VPP データプレーン用)、ルーティン�
 2 つの変数で選びます: `edge_control_plane` (`frr` がデフォルト、
 または `zebrars`) と `edge_dataplane` (`vpp-dpdk` がデフォルト、
 `vpp-af-xdp`、`kernel`、`cradle`。cradle には zebra-rs が必要)。
-オプトインのホストプロビジョニングは Docker (`edge_docker`)、
-PF_RING/ntopng (`edge_ntop`)、strongSwan (`edge_strongswan`) を
-カバーします。登録はオペレータの手順です
+別のプレーンで再実行すると排他が収束します。以前インストール
+された VPP ともう一方のルーティングデーモンは停止・無効化
+されます。VPP プレーンでは、playbook はエッジ tarball の
+reflexion VPP プラグインを、manifest を VPP ピンと照合した
+うえで配備し、ロードを検証します。DPDK の vfio-pci バインドは
+永続化され、VPP より前に順序付けられたバインドユニットが
+起動時に設定済み PCI デバイスを再バインドします（管理
+インタフェースは決して対象にしません）。設定済みデバイスが
+無ければ VPP は名指しで失敗します。オプトインのホスト
+プロビジョニングは Docker (`edge_docker`)、PF_RING/ntopng
+(`edge_ntop`)、strongSwan (`edge_strongswan`)、LTE/WiFi 用
+NetworkManager (`edge_networkmanager`) をカバーします。
+登録はオペレータの手順です
 ([初期セットアップ](../management/initial-setup.md))。ローカル UI
 ユニットは有効化され、起動されます。
 

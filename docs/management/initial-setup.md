@@ -33,7 +33,25 @@ Getting one device from bare host to managed:
    statistics polls.
 
 LTE/WiFi interfaces are kernel-owned by decision: the agent
-carries no modem tooling (no ModemManager/QMI/AT, no SIM/APN
-control), and `add-lte` is answered with that policy. A
-NetworkManager channel is permitted as a future candidate when a
-concrete bring-up need appears.
+carries no modem tooling of its own (no QMI/AT handling).
+Where the management model carries a `configuration` for such
+an interface — WiFi AP settings (band, channel, SSID,
+WPA/WPA2-PSK, hidden SSID) or LTE bearer settings (APN,
+credentials, PIN, PPP auth) — the agent brings it up through
+NetworkManager (`nmcli`), creating only its own
+`reflexion-…` connections and never touching the management
+interface; provision NetworkManager with the Edge Ansible
+opt-in `edge_networkmanager=true`. Interfaces without a
+configuration keep plain host treatment and never invoke
+`nmcli`. Live WiFi/LTE hardware bring-up is Phase 6
+verification.
+
+Registration inventory is merged, not just stored: on connect
+and before apply, the backend merges the agent's reported
+interfaces (by devId, then MAC), preserving operator settings
+and replacing placeholder interfaces with the real ones; a
+configured placeholder that cannot be matched fails the apply
+explicitly. On kernel-family planes the agent seeds its
+name-book from the live inventory without overwriting manual
+records; lab/veth bindings are declared explicitly with
+`REFLEXION_INTERFACE_MAP=dev_id=name,…`.

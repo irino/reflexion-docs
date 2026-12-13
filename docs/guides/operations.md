@@ -52,6 +52,25 @@ from the slot. If a secret is believed compromised, skip the
 waiting step and accept that outstanding tokens of that family
 stop verifying.
 
+## Device-token rotation
+
+Each registered device holds a device token for the channel.
+Rotate it after any suspected exposure (a token in a log, a
+screenshot, a support bundle) from the device screen or with
+`POST /api/devices/{id}/rotate-token`. Semantics are
+overlap-until-confirmed: the backend generates a pending
+token and delivers it only over the authenticated device
+channel (immediately when connected, on next connect when
+offline); the agent persists it atomically at mode 0600,
+confirms, and reconnects with it, at which point the old
+token is invalidated. The management response carries metadata
+only, never the token, and device documents no longer contain
+the token at all. Until rotation completes the old token
+remains usable — if that is not acceptable, revoke approval
+or delete the device for immediate cut-off, then re-register.
+A failed delivery leaves the old token valid with the reason
+recorded, so a rotation attempt cannot brick a device.
+
 ## SQLite standalone form: measured limits
 
 The embedded SQLite store is the single-binary deployment form.

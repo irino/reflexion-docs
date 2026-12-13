@@ -26,9 +26,9 @@ agent-side counterpart**:
   until the target is seen healthy again.
 - **Audit**: every trigger, action and outcome is recorded on
   the device and surfaced in statistics and
-  `show --healing status`. Healing state does not appear in the
-  connectivity dashboard because the backend's statistics
-  transform does not retain it.
+  `show --healing status`. The backend retains healing state
+  through its statistics conversion, and the connectivity
+  dashboard shows it.
 
 Policies arrive as configuration and converge like everything
 else. Remediation on real tunnels is Phase 6 validation; the

@@ -9,8 +9,15 @@ attestations.
 - `reflexion-management-<version>-x86_64-unknown-linux-gnu.tar.gz`
   — `bin/reflexion-backend` plus the static `frontend/` bundle.
 - `reflexion-edge-<version>-x86_64-unknown-linux-gnu.tar.gz`
-  — `bin/reflexion-agent`. The rest of the edge stack comes from
-  the Edge Ansible.
+  — `bin/reflexion-agent` plus the reflexion VPP plugins
+  (multilink, LAN NAT) under `vpp-plugins/` with a
+  `manifest.json` naming the pinned VPP build they were
+  compiled against; CI builds them against the pinned VPP
+  packages, and a tarball built without them declares the
+  omission in the manifest instead of hiding it. The rest of
+  the edge stack comes from the Edge Ansible, which checks
+  the manifest against the installed VPP pin before deploying
+  the plugins and verifies they load.
 
 Verify a download before unpacking:
 

@@ -20,9 +20,11 @@ Forms by data plane:
   Outbound hierarchical scheduling is counted and disclosed in
   the plan notes, not applied: upstream VPP removed HQoS, the
   fork's version is not public, and re-porting the old public
-  code was examined and declined. Egress scheduling through a
-  kernel tc hop on VPP+DPDK is a recorded proposal, not a
-  design.
+  code was examined and declined. A designed variant — WAN
+  interfaces on af-packet (kernel-owned, so tc HTB sees egress)
+  with LAN staying on DPDK — exists as a design document
+  (open item ED-18); it is not implemented, and its decision
+  points are recorded with the design.
 
 Without application identifications, the traffic map and inbound
 thresholds have nothing to act on and are counted in the plan

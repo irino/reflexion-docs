@@ -37,7 +37,8 @@ implementations:
   the whole translation rather than applying half a set.
 - **Multilink.** Path selection is implemented as an open Rust
   VPP plugin (`reflexion-fwabf`) plus a VPP-independent decision
-  engine shared with the kernel plane's route-level steering.
+  engine shared with the kernel plane's route-level steering
+  and the cradle plane's zebra-rs static-route steering.
   Quality selection is threshold eligibility against ITU-T
   G.1010-derived profiles — documented numbers instead of the
   original's unpublished formula — with ICMP/ICMPv6 probing,

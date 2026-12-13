@@ -6,10 +6,11 @@ dashboard-specific backend state was invented for them.
 
 ![Organization summary with fictional demo data](../assets/images/frontend-summary.png)
 
-*Summary: device and tunnel counters for the organization. In
-this demo capture the tunnel counter reads 0 because the backend
-summary returns a fixed value there; that is the real behaviour
-being shown, not missing demo data.*
+*Summary: device and tunnel counters for the organization.
+This capture predates real tunnel statistics; the summary now
+returns measured running-device counts and tunnel
+classification (connected / not connected / pending / unknown)
+from stored statistics.*
 
 ## Network connectivity
 
@@ -22,10 +23,10 @@ unknown, never guessed), and the tunnels between devices.
 *Connectivity: devices, link-monitor internet access and
 tunnels (fictional demo data).*
 
-Healing state is not shown here: it rides in agents' statistics
-entries, which the backend's stored-statistics conversion does
-not retain, so no API read carries it. That gap is recorded
-rather than papered over with invented backend state.
+Healing state is shown here: the backend's statistics
+conversion retains healing, WAN-monitoring and health fields
+and mirrors healing and router state onto the device document,
+so the connectivity view carries a healing column.
 
 ## World map
 
@@ -47,10 +48,14 @@ devices without coordinates are listed below it.*
 
 Aggregate receive/transmit packet and byte rates across all
 devices, from the stored per-device statistics series, aggregated
-client-side and drawn as inline SVG charts. Byte rates are
-labelled **B/s**: the backend's `rx_bps` / `tx_bps` fields are
-bytes per second despite their names. Devices whose statistics
-could not be read are counted on the screen.
+client-side and drawn as inline SVG charts, with per-tunnel
+byte/packet charts beside the interface rates. The agent
+reports period deltas of real counters (VPP interface counters
+or kernel sysfs statistics); the backend converts them to
+rates. Byte rates are labelled **B/s**: the backend's
+`rx_bps` / `tx_bps` fields are bytes per second despite their
+names, as in the original. Devices whose statistics could not
+be read are counted on the screen.
 
 ![Traffic PPS/BPS dashboard](../assets/images/frontend-traffic.png)
 

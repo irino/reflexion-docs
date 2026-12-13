@@ -23,6 +23,13 @@ linux-cp mirrors the kernel FIB into VPP.
   zebra-rs rendering cannot express an FRR knob (for example
   send-community, keepalive, multipath-relax, custom lines),
   the plan records it in its notes.
+- **SRv6**: native on the kernel/cradle planes through
+  zebra-rs's own model. On VPP planes the pinned linux-cp
+  cannot convert `encap seg6` routes (no seg6 handling in the
+  plugin); the agent checks the kernel FIB on every apply and
+  warns, naming each unconvertible prefix, instead of letting
+  it drop silently. No configuration verb carries locator/SID
+  fields, so verb-level SRv6 design waits for a requirement.
 
 Validation status: generated FRR text has passed `vtysh -C`
 syntax acceptance; zebra-rs YAML for a static route has been

@@ -1,6 +1,6 @@
 # Coverage — flexiWAN 6.5.1 documentation vs reflexion documentation
 
-Compiled 2026-12-05; refreshed 2026-12-12 against the main repository at patch #81. This file is **not** part of the published site.
+Compiled 2026-12-05; refreshed 2026-12-12 against the main repository at patch #81; refreshed again 2026-12-13 against patch #100 (Phase 6 tranche 1 passed zero sub-entries; patches 84-100 fix its findings in code, re-validation pending). This file is **not** part of the published site.
 
 The site is bilingual: the English pages under `docs/` are the
 source of truth for this coverage table, and `docs-ja/` carries a
@@ -22,8 +22,8 @@ Method and honesty notes:
   not be verified are marked in the table (rows 6, 40, 41, 51, 52).
 - No flexiWAN prose was copied. The flexiWAN pages are the
   outline/coverage reference only; every reflexion page is written
-  from the implementation (repository code and docs; the 2026-12-12 refresh
-  re-checked every row against the main repository at patch #81).
+  from the implementation (repository code and docs; the refreshes
+  re-checked every row against the main repository).
 - Statuses: `documented` = a reflexion page covers the topic for
   what reflexion implements; `partial` = a page exists but part of
   the topic is unimplemented or unvalidated (the gap is named);
@@ -49,32 +49,32 @@ Method and honesty notes:
 | 10 | Overview | Open Source (components) | path unknown | documented | docs/overview/open-source.md |
 | 11 | Installation | System Requirements | /installation/system-requirements.html | documented | docs/installation/system-requirements.md |
 | 12 | Installation | Supported platforms | /6.4.1/installation/platforms.html | partial | docs/installation/platforms.md (VM validated; baremetal by design, validation pending OP-08; no appliances/images OP-07) |
-| 13 | Installation | Getting & Installing flexiWAN | path unknown for 6.5.1 | partial | docs/installation/getting-and-installing.md (release tarball machinery + source/Ansible; no tagged release or ISO yet, OP-07) |
+| 13 | Installation | Getting & Installing flexiWAN | path unknown for 6.5.1 | partial | docs/installation/getting-and-installing.md (release tarballs incl. VPP plugins built in CI against the pinned VPP + source/Ansible; no tagged release or ISO yet, OP-07) |
 | 14 | Installation | Installing flexiWAN (ISO installer) | /6.4.1/installation/installing.html | gap-recorded | open item OP-07 (no ISO installer) |
 | 15 | flexiEdge UI | flexiEdge UI (Overview) | /6.2.1/flexiEdgeUI/overview.html | documented | docs/flexiedge-ui/overview.md |
 | 16 | Management | flexiManage Login | path unknown | documented | docs/management/login.md |
 | 17 | Management | Account and Users Management | /management/users.html | documented | docs/management/users.md |
 | 18 | Management | Accounts | /management/accounts.html | documented | docs/management/accounts.md |
-| 19 | Management | Initial Setup | /management/device-setup.html | partial | docs/management/initial-setup.md (real interface inventory; live traffic Phase 6) |
-| 20 | Management | Device Configuration | /management/device-config/index.html | partial | docs/management/device-configuration.md (physical applier implemented; forwarding validation Phase 6) |
-| 21 | Management | Device Configuration > Device settings | /management/device-config/device-settings.html | partial | docs/management/device-settings.md (per-field editors; VPP traces / zebra-rs BGP live reads AG-09) |
+| 19 | Management | Initial Setup | /management/device-setup.html | partial | docs/management/initial-setup.md (real interface inventory merged on connect/apply, NetworkManager LTE/WiFi channel; live traffic/hardware Phase 6) |
+| 20 | Management | Device Configuration | /management/device-config/index.html | partial | docs/management/device-configuration.md (apply generates the full request set; physical applier implemented; forwarding validation Phase 6, tranche 1 zero passes) |
+| 21 | Management | Device Configuration > Device settings | /management/device-config/device-settings.html | partial | docs/management/device-settings.md (per-field editors; VPP traces / zebra-rs BGP reads implemented, live re-test AG-09) |
 | 22 | Management | Device Actions | /management/device-management.html | partial | docs/management/device-actions.md |
 | 23 | Management | Routing | /6.5.1/management/routing.html | partial | docs/management/routing.md (live apply/readback pending, ED-02/ED-04/ED-14) |
-| 24 | Management | Tunnels | /management/tunnels.html | partial | docs/management/tunnels.md (strongSwan kernel-family IKEv2; traffic unverified, ED-02) |
+| 24 | Management | Tunnels | /management/tunnels.html | partial | docs/management/tunnels.md (creation via apply method tunnels incl. peer+PSK; strongSwan kernel-family IKEv2; real tunnel statistics; traffic unverified, ED-02) |
 | 25 | Management | Traffic & Application Identifications | path unknown | partial | docs/management/traffic-identification.md (classify/mark/QoS loop implemented; FQDN and trafficId expansion counted; live traffic Phase 6) |
 | 26 | Management | Firewall | /management/firewall.html | partial | docs/management/firewall.md (per-field editor; live forwarding Phase 6) |
 | 27 | Management | LAN NAT | /management/lan-nat.html | partial | docs/management/lan-nat.md (live forwarding ED-02) |
 | 28 | Management | Link Monitors | path unknown | partial | docs/management/link-monitors.md (ICMP runtime + reporting; HTTP carried not probed; live WAN Phase 6) |
 | 29 | Management | Edge Loopback | /6.5.1/management/edge-loopback.html | partial | docs/management/edge-loopback.md (all planes + OSPF advertisement; live reachability Phase 6) |
 | 30 | Management | Path Labels | /management/path-labels.html | documented | docs/management/path-labels.md |
-| 31 | Management | Path Selection Policy | /management/path-selection-policy.html | partial | docs/management/path-selection.md (ICMP quality feeder, kernel steering, IPv6 + per-policy overrides; cradle has no steering ED-08; traffic ML-01) |
-| 32 | Management | Quality of Service | /management/qos.html | partial | docs/management/qos.md (tc HTB kernel/cradle; VPP outbound scheduling disclosed not applied; live traffic Phase 6) |
+| 31 | Management | Path Selection Policy | /management/path-selection-policy.html | partial | docs/management/path-selection.md (ICMP quality feeder, kernel steering, cradle zebra-rs static-route steering, IPv6 + per-policy overrides; live traffic ML-01/ED-08) |
+| 32 | Management | Quality of Service | /management/qos.html | partial | docs/management/qos.md (tc HTB kernel/cradle; VPP outbound scheduling disclosed not applied, ED-18 af-packet variant designed not implemented; live traffic Phase 6) |
 | 33 | Management | IPsec Peering | path unknown | partial | docs/management/ipsec-peering.md (strongSwan kernel-family; VPP residual limits; live negotiation Phase 6) |
 | 34 | Management | AI Based Network Healing | path unknown | partial | docs/management/network-healing.md (opt-in agent-side counterpart, not the original backend automation; live remediation Phase 6) |
 | 35 | Management | High Availability | path unknown | partial | docs/management/high-availability.md (model+translation only; no live failover, ED-02) |
 | 36 | Management | Notifications | path unknown | documented | docs/management/notifications.md |
 | 37 | Management | Billing System | path unknown | partial | docs/management/billing.md (document storage only; no payment system) |
-| 38 | Management | Dashboards | path unknown | documented | docs/management/dashboards.md (connectivity, coordinate-plot world map, traffic PPS/BPS; healing state not carried by backend stats) |
+| 38 | Management | Dashboards | path unknown | documented | docs/management/dashboards.md (connectivity with healing column, coordinate-plot world map, traffic PPS/BPS + tunnel charts from real counters) |
 | 39 | Management | Device Upgrade | path unknown | partial | docs/management/device-upgrade.md (agent self-upgrade implemented; host-OS upgrade absent and first live run pending, OP-09) |
 | 40 | Management (older) | DHCP Server | path unknown — absent from 6.5.1 nav (merged) | partial | covered inside docs/management/device-configuration.md (DHCP is part of the device configuration flow) |
 | 41 | Management (older) | Device Management (single page, pre-split) | /management/device-management.html | documented | superseded in 6.5.1 by rows 19-22 and their reflexion pages |
@@ -97,10 +97,10 @@ Method and honesty notes:
 | 58 | Troubleshoot | Overview | /troubleshoot/overview.html | documented | docs/troubleshoot/overview.md |
 | 59 | Troubleshoot | Advanced | /troubleshoot/advanced.html | partial | docs/troubleshoot/advanced.md (live data-plane validation pending, ED-02) |
 | 60 | Troubleshoot | flexiWAN Agent (agent service) | /troubleshoot/agent-service.html | documented | docs/troubleshoot/agent-service.md |
-| 61 | Troubleshoot | Configuration and Logs | /troubleshoot/device-logs.html | partial | docs/troubleshoot/configuration-and-logs.md (host-collectable reads implemented; VPP traces / zebra-rs BGP AG-09) |
+| 61 | Troubleshoot | Configuration and Logs | /troubleshoot/device-logs.html | partial | docs/troubleshoot/configuration-and-logs.md (live reads implemented incl. VPP traces / zebra-rs BGP; live re-test AG-09) |
 | 62 | Troubleshoot | Connection Recovery | /6.5.1/troubleshoot/connection-recovery.html | partial | docs/troubleshoot/connection-recovery.md (rollback watchdog implemented; original netplan/autosense/reboot rungs deliberately absent) |
 | 63 | Videos | flexiWAN Academy | /videos/academy.html | gap-recorded | no reflexion videos (closed as not planned; no page) |
 | 64 | Utility | Search | /search.html | documented | MkDocs Material provides site search |
 | 65 | Utility | Index (genindex) | /genindex.html | documented | the site home page (docs/index.md) serves as the index |
 
-Counts after the 2026-12-12 refresh: documented 22, excluded-cloud-guide 5, gap-recorded 4, partial 34 (total 65 rows).
+Counts after the 2026-12-13 refresh: documented 22, excluded-cloud-guide 5, gap-recorded 4, partial 34 (total 65 rows). No row changed category: implemented-but-unvalidated topics stay partial until Phase 6 re-validation passes.

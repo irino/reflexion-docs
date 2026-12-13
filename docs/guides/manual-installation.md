@@ -37,15 +37,21 @@ still outstanding.
 ## Edge side
 
 The Edge Ansible is the manual route's checklist as code.
-What it does, in order: target checks (baremetal mode);
+What it does, in order: plane-exclusivity convergence (a
+previously installed VPP or the other routing daemon is
+stopped and disabled); target checks (baremetal mode);
 installs the pinned VPP from the FD.io repository (keyring file
 + `signed-by`, apt pin + hold) with hugepages and the rendered
-`startup.conf` (plus a `.baseline` copy); installs FRR from the
-Ubuntu archive *or* zebra-rs (+ cradle-rs) from the zebra-rs apt
-repository, pinned; optionally provisions Docker, PF_RING/ntopng
-or strongSwan; installs the versioned agent layout and launcher
-used by self-upgrade; installs the `reflexion-agent` and
-`reflexion-agent-ui` units and `fwkill` to `/usr/local/sbin`.
+`startup.conf` (plus a `.baseline` copy), deploys the
+reflexion VPP plugins from the edge tarball after a manifest
+version check, and installs the persistent vfio-pci bind unit
+for DPDK; installs FRR from the Ubuntu archive *or* zebra-rs
+(+ cradle-rs) from the zebra-rs apt repository, pinned;
+optionally provisions Docker, PF_RING/ntopng, strongSwan or
+NetworkManager; installs the versioned agent layout and
+launcher used by self-upgrade; installs the `reflexion-agent`
+and `reflexion-agent-ui` units and `fwkill` to
+`/usr/local/sbin`.
 Doing the same by hand is possible — the playbook under
 `ansible/edge/` is the exact record — and `teardown.yml`
 reverses it, including unbinding vfio-pci NICs.

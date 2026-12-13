@@ -17,9 +17,19 @@ planes), the routing control plane, the versioned agent layout
 with its launcher, and the agent units. Two variables choose the
 stack: `edge_control_plane` (`frr` default, or `zebrars`) and
 `edge_dataplane` (`vpp-dpdk` default, `vpp-af-xdp`, `kernel`,
-`cradle`; cradle requires zebra-rs). Opt-in host provisioning
-covers Docker (`edge_docker`), PF_RING/ntopng (`edge_ntop`) and
-strongSwan (`edge_strongswan`). Registration is an operator step
+`cradle`; cradle requires zebra-rs). Re-running with a
+different plane converges exclusivity: the previously
+installed VPP and the other routing daemon are stopped and
+disabled. On VPP planes the playbook deploys the reflexion
+VPP plugins from the edge tarball after checking their
+manifest against the VPP pin, and verifies they load; DPDK
+vfio-pci binding is persistent — a bind unit ordered before
+VPP rebinds the configured PCI devices at boot (never the
+management interface) and VPP fails by name if a configured
+device is absent. Opt-in host provisioning covers Docker
+(`edge_docker`), PF_RING/ntopng (`edge_ntop`), strongSwan
+(`edge_strongswan`) and NetworkManager for LTE/WiFi
+(`edge_networkmanager`). Registration is an operator step
 ([Initial setup](../management/initial-setup.md)); the local UI
 unit is enabled and started.
 

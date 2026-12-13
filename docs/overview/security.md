@@ -16,6 +16,17 @@ What the implementation does today:
   0600; support archives (`dump`, the local UI's log download)
   never include the device identity, UI password, or
   registration tokens — by construction, and covered by tests.
+- Device tokens can be rotated from the management side
+  (`POST /api/devices/{id}/rotate-token`): the new token is
+  delivered only over the authenticated device channel, the
+  agent persists it atomically (0600) and confirms, and the
+  old token stops working once the agent reconnects with the
+  new one. Device documents returned by the API no longer
+  contain the device token, and generic device updates cannot
+  set credential fields. Until rotation completes the old
+  token remains usable; immediate cut-off is approval
+  revocation or device deletion. See
+  [Operations](../guides/operations.md).
 - The local edge UI is never served unauthenticated on a
   non-loopback address: with no admin password it binds
   loopback only; with one, it requires a form login and holds a

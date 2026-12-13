@@ -33,8 +33,24 @@
    再接続しながら、プッシュされた設定を適用し、統計ポーリングに
    応答します。
 
-LTE/WiFiインタフェースは、決定によりカーネル所有です。エージェントは
-モデム用ツールを一切持ちません（ModemManager/QMI/ATなし、
-SIM/APN制御なし）。`add-lte` にはそのポリシーで応答します。
-具体的な立ち上げニーズが現れた場合の将来候補として、
-NetworkManagerチャネルは許可されています。
+LTE/WiFiインタフェースは、決定によりカーネル所有です。
+エージェントは自前のモデム用ツールを持ちません（QMI/AT処理
+なし）。管理モデルがそのインタフェースに `configuration` を
+持つ場合 — WiFi AP設定（バンド、チャネル、SSID、WPA/WPA2-PSK、
+SSID秘匿）やLTEベアラ設定（APN、資格情報、PIN、PPP認証）—
+agentはNetworkManager（`nmcli`）経由で立ち上げ、自前の
+`reflexion-…` 接続だけを作成し、管理インタフェースには
+触れません。NetworkManagerはEdge Ansibleのオプトイン
+`edge_networkmanager=true` で用意します。configurationの無い
+インタフェースは素のホスト扱いのままで `nmcli` を一切
+呼びません。実WiFi/LTEハードウェアでの立ち上げはPhase 6
+検証です。
+
+登録インベントリは保存だけでなくマージされます。接続時と
+apply前に、backendはagentの報告インタフェースをマージし
+（devId、次にMACで照合）、運用者設定を保持してプレース
+ホルダを実物で置換します。対応付けできない設定付き
+プレースホルダはapplyを明示的に失敗させます。カーネル系
+プレーンではagentがライブインベントリからname-bookを
+シードしますが、手動レコードは上書きしません。ラボ／veth
+束縛は `REFLEXION_INTERFACE_MAP=dev_id=name,…` で明示します。

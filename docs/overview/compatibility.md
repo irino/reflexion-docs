@@ -35,7 +35,8 @@ been run and is not claimed.
 Plane asymmetries matter:
 
 - Multilink is full-form on VPP, route-level steering on kernel,
-  and not applied on cradle.
+  and zebra-rs static-route steering on cradle (ECMP for
+  load-balancing; wan-rx is a counted degradation there).
 - QoS is tc HTB on kernel/cradle; on VPP, classification, DSCP
   marking and inbound policing apply, while outbound hierarchical
   scheduling is counted and disclosed rather than applied.
@@ -44,6 +45,16 @@ Plane asymmetries matter:
   initiator-enforced there.
 - The multilink CLI transport cannot create ACLs or reset stats
   on the pinned VPP build; the binary API is the full path.
+- SRv6 `encap seg6` routes cannot be converted by the pinned
+  VPP's linux-cp (no seg6 handling in the plugin, verified
+  against the pinned build); on VPP + zebra-rs the agent warns
+  by prefix instead of dropping them silently. SRv6 belongs on
+  the cradle data plane, where it is native.
+- The edge release tarball carries the reflexion VPP plugins
+  (multilink, LAN NAT) with a manifest naming the VPP build
+  they were compiled against; CI builds them against the
+  pinned VPP packages. The Edge Ansible refuses a plugin/VPP
+  version mismatch before restarting VPP.
 
 The full matrix, verification boundary and known limitations are
 maintained in the main repository's `docs/compatibility.md`.

@@ -9,8 +9,13 @@ reflexion はプレリリースであり、まだリリースがタグ付けさ�
 - `reflexion-management-<version>-x86_64-unknown-linux-gnu.tar.gz`
   — `bin/reflexion-backend` と静的な `frontend/` バンドル。
 - `reflexion-edge-<version>-x86_64-unknown-linux-gnu.tar.gz`
-  — `bin/reflexion-agent`。エッジスタックの残りは Edge Ansible から
-  来ます。
+  — `bin/reflexion-agent` と、`vpp-plugins/` 配下のreflexion
+  VPPプラグイン（multilink、LAN NAT）。ビルド対象のピン留め
+  VPPを名指しする `manifest.json` 付きです。CIがピン留めVPP
+  パッケージに対してビルドし、プラグイン無しで構築された
+  tarballは欠落をmanifestで宣言します。エッジスタックの残りは
+  Edge Ansibleから来ます。Ansibleは配備前にmanifestを
+  インストール済みVPPピンと照合し、ロードを検証します。
 
 展開前にダウンロードを検証してください:
 

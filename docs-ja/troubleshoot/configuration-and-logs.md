@@ -15,6 +15,10 @@
 | `link-monitor-state.json` | リンクモニタのランタイム状態 |
 | `healing-state.json` | ネットワークヒーリングの監査記録 |
 | `upgrade.json` | 自己アップグレードのフェーズ、ターゲット、試行履歴 |
+| `name-book.json` | devIdからインタフェース名へのレコード（手動レコードは自動シードで上書きされません） |
+| `nm-connections.json` (0600) | agentがLTE/WiFi用に作成したNetworkManager接続 |
+| `stats-previous.json` | 統計デルタの背後にある前回カウンタサンプル |
+| `forwarding-prior.json` | カーネルプレーンのplanが転送を要求しなくなった時に復元するsysctl値 |
 
 `reflexion-agent show` はこれらを原典のビューとして描画
 します（設定、シグネチャ ― 正規化された適用済みリクエスト
@@ -28,5 +32,5 @@ systemd ジャーナル（`journalctl -u reflexion-agent`）、
 アーカイブ（[概要](overview.md) を参照）です。このアーカイブは
 原典のプローブセットを再現し、利用できないプローブは理由と
 ともに記録されます。ホストで収集可能なデバイスのライブ
-読み取りは実装済みです。VPP パケットトレースと zebra-rs BGP
-ステータスが、開いたままのペアとして残っています。
+読み取りは、VPP パケットトレースと zebra-rs BGP ステータスを
+含めて実装済みです。実機再テストは Phase 6 の作業です。

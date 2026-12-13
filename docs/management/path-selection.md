@@ -28,9 +28,18 @@ interfaces and are evaluated in attach-priority order.
   eligibility. Load balancing renders as ECMP multipath (flow
   hashing, not per-packet selection), and wan-rx attach cannot
   be expressed at route level — it is counted in the plan notes.
-- **Cradle**: no multilink steering form exists, because
-  cradle's eBPF forwarding does not consult kernel policy routes.
-  The plan notes the policy instead of approximating it.
+- **Cradle**: cradle's eBPF forwarding does not consult kernel
+  policy routes, but it consults zebra-rs's RIB, so the agent
+  merges the selected nexthops into the zebra-rs configuration
+  document as static routes (IPv4 and IPv6; ECMP for
+  load-balancing; `blackhole` discard for fallback drop),
+  reusing the kernel form's eligibility, quality monitor and
+  fail-safe discipline, and re-applies the derived document
+  when a selection changes. Limits: wan-rx attach is counted
+  in the plan notes, a link without a known gateway cannot
+  steer, and with a single FIB the longest match wins (same
+  prefix: first rule in evaluation order). Live cradle
+  forwarding under steering is Phase 6 verification.
 
 ## Quality-based routing
 
