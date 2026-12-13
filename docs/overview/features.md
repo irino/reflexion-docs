@@ -68,8 +68,9 @@ Implemented today:
 Known limits are stated rather than hidden: no tagged release or
 ISO/virtual-appliance image yet; baremetal and host-OS upgrade
 are not validated/implemented respectively; mobile frontend is
-deferred; the WAN af-packet + tc HTB QoS variant (ED-18) is
-designed but not implemented; and real-traffic data-plane
+deferred; the hybrid WAN af-packet + tc HTB plane
+(`vpp-dpdk-afpacket-wan`, ED-18a) is implemented but not yet
+live-verified; and real-traffic data-plane
 validation (Phase 6) gates any production claim for
 forwarding — the first validation tranche passed zero
 sub-entries and the re-validation tranche has not run yet.

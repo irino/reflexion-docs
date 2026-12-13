@@ -16,8 +16,22 @@ The playbook installs, in boot order, VPP (for the VPP data
 planes), the routing control plane, the versioned agent layout
 with its launcher, and the agent units. Two variables choose the
 stack: `edge_control_plane` (`frr` default, or `zebrars`) and
-`edge_dataplane` (`vpp-dpdk` default, `vpp-af-xdp`, `kernel`,
-`cradle`; cradle requires zebra-rs). Re-running with a
+`edge_dataplane` (`vpp-dpdk` default, `vpp-af-xdp`,
+`vpp-dpdk-afpacket-wan`, `kernel`, `cradle`; cradle requires
+zebra-rs). The hybrid `vpp-dpdk-afpacket-wan` plane (ED-18a)
+keeps LAN on DPDK and lists every WAN netdev in
+`edge_af_packet_wan_interfaces` (kernel-owned, attached to VPP
+via af-packet with qdisc bypass disabled, so tc HTB schedules
+WAN egress); `edge_af_packet_wan_mtu` sizes both sides of the
+hop and `edge_af_packet_wan_offloads` records the offload
+choice explicitly (default `"on"`, performance priority — GSO
+superpackets then distort HTB accounting; `"off"` for honest
+accounting at higher CPU cost). Refusals name the offender: the
+management interface listed as WAN, a device both vfio-bound and
+listed, an empty WAN list, `dpdk_mode: no-pci`, an unlisted
+type-WAN interface, or a listed netdev absent, admin-down or
+carrying a global IP address. The plane is implemented but not
+yet live-verified. Re-running with a
 different plane converges exclusivity: the previously
 installed VPP and the other routing daemon are stopped and
 disabled. On VPP planes the playbook deploys the reflexion

@@ -9,7 +9,7 @@ implementations:
 | Management UI | Dioxus frontend | One codebase for the web build and the desktop (WebView) build; built first, against the original Node backends, as the compatibility reference client |
 | Edge agent | `reflexion-agent` (Rust, single binary) | Registration, channel loop, translator, sync engine, local web UI, fwagent-compatible CLI |
 | Routing control plane | FRR 10.5 **or** zebra-rs 26.12.1 (selectable) | FRR is configured as vtysh text; zebra-rs as YANG-shaped YAML applied with `vtyctl apply` |
-| Data plane | VPP 27.02 (DPDK or AF_XDP), Linux kernel, or cradle-rs 1.1.10 (selectable) | Routes are programmed on the routing daemon and reach VPP through the kernel FIB and linux-cp; the agent never writes routes into VPP directly |
+| Data plane | VPP 27.02 (DPDK, AF_XDP, or hybrid DPDK-LAN/af-packet-WAN), Linux kernel, or cradle-rs 1.1.10 (selectable) | Routes are programmed on the routing daemon and reach VPP through the kernel FIB and linux-cp; the agent never writes routes into VPP directly |
 
 ## Contracts that define the system
 

@@ -17,7 +17,20 @@ playbook は起動順に、VPP (VPP データプレーン用)、ルーティン�
 レイアウト、そして agent ユニットをインストールします。スタックは
 2 つの変数で選びます: `edge_control_plane` (`frr` がデフォルト、
 または `zebrars`) と `edge_dataplane` (`vpp-dpdk` がデフォルト、
-`vpp-af-xdp`、`kernel`、`cradle`。cradle には zebra-rs が必要)。
+`vpp-af-xdp`、`vpp-dpdk-afpacket-wan`、`kernel`、`cradle`。
+cradle には zebra-rs が必要)。ハイブリッド
+`vpp-dpdk-afpacket-wan` プレーン（ED-18a）はLANをDPDKに残し、
+全WAN netdevを `edge_af_packet_wan_interfaces` に列挙します
+（カーネル所有のまま、qdiscバイパス無効のaf-packetでVPPに接続し、
+tc HTBがWAN送出をスケジュールします）。`edge_af_packet_wan_mtu`
+がホップ両側のMTUを決め、`edge_af_packet_wan_offloads` が
+オフロード選択を明示記録します（既定 `"on"`、性能優先。
+GSOスーパーパケットがHTB会計を歪めます。`"off"` はCPU代償と
+引き換えに正直な会計）。拒否は対象を名指しします: 管理
+インタフェースのWAN列挙、vfio束縛と列挙の二重、空のWANリスト、
+`dpdk_mode: no-pci`、未列挙のtype-WANインタフェース、不在・
+admin-down・グローバルIP付きの列挙netdev。本プレーンは
+実装済みですが実機未検証です。
 別のプレーンで再実行すると排他が収束します。以前インストール
 された VPP ともう一方のルーティングデーモンは停止・無効化
 されます。VPP プレーンでは、playbook はエッジ tarball の

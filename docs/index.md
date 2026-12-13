@@ -22,8 +22,9 @@ host runs `reflexion-agent`: it registers with an organization
 token, waits for approval, then holds the device channel open and
 converges the host towards the configuration the backend sends,
 using a selectable routing control plane (FRR or zebra-rs) and a
-selectable data plane (VPP with DPDK, VPP with AF_XDP, the Linux
-kernel, or cradle-rs eBPF).
+selectable data plane (VPP with DPDK, VPP with AF_XDP, the
+hybrid DPDK-LAN/af-packet-WAN plane, the Linux kernel, or
+cradle-rs eBPF).
 
 ![Organization summary with fictional demo data](assets/images/frontend-summary.png)
 

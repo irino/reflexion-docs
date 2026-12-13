@@ -37,9 +37,13 @@ Plane asymmetries matter:
 - Multilink is full-form on VPP, route-level steering on kernel,
   and zebra-rs static-route steering on cradle (ECMP for
   load-balancing; wan-rx is a counted degradation there).
-- QoS is tc HTB on kernel/cradle; on VPP, classification, DSCP
-  marking and inbound policing apply, while outbound hierarchical
-  scheduling is counted and disclosed rather than applied.
+- QoS is tc HTB on kernel/cradle; on `vpp-dpdk`/`vpp-af-xdp`,
+  classification, DSCP marking and inbound policing apply, while
+  outbound hierarchical scheduling is counted and disclosed
+  rather than applied. The hybrid `vpp-dpdk-afpacket-wan` plane
+  (ED-18a) renders the HTB tree on the physical WAN netdev, so
+  scheduling applies there; it is implemented but not yet
+  live-verified (Phase 6 legs ED-18a.3-a.5).
 - IKEv2 uses VPP on VPP planes and strongSwan on kernel-family
   planes. VPP IKE lifetime is peer-driven and PFS cannot be
   initiator-enforced there.

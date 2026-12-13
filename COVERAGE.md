@@ -1,6 +1,6 @@
 # Coverage — flexiWAN 6.5.1 documentation vs reflexion documentation
 
-Compiled 2026-12-05; refreshed 2026-12-12 against the main repository at patch #81; refreshed again 2026-12-13 against patch #100 (Phase 6 tranche 1 passed zero sub-entries; patches 84-100 fix its findings in code, re-validation pending). This file is **not** part of the published site.
+Compiled 2026-12-05; refreshed 2026-12-12 against the main repository at patch #81; refreshed again 2026-12-13 against patch #100 (Phase 6 tranche 1 passed zero sub-entries; patches 84-100 fix its findings in code, re-validation pending); refreshed 2026-12-14 against patch #105 (ED-18a hybrid plane implemented in patches 101-105, live legs pending). This file is **not** part of the published site.
 
 The site is bilingual: the English pages under `docs/` are the
 source of truth for this coverage table, and `docs-ja/` carries a
@@ -68,7 +68,7 @@ Method and honesty notes:
 | 29 | Management | Edge Loopback | /6.5.1/management/edge-loopback.html | partial | docs/management/edge-loopback.md (all planes + OSPF advertisement; live reachability Phase 6) |
 | 30 | Management | Path Labels | /management/path-labels.html | documented | docs/management/path-labels.md |
 | 31 | Management | Path Selection Policy | /management/path-selection-policy.html | partial | docs/management/path-selection.md (ICMP quality feeder, kernel steering, cradle zebra-rs static-route steering, IPv6 + per-policy overrides; live traffic ML-01/ED-08) |
-| 32 | Management | Quality of Service | /management/qos.html | partial | docs/management/qos.md (tc HTB kernel/cradle; VPP outbound scheduling disclosed not applied, ED-18 af-packet variant designed not implemented; live traffic Phase 6) |
+| 32 | Management | Quality of Service | /management/qos.html | partial | docs/management/qos.md (tc HTB kernel/cradle; VPP outbound scheduling disclosed not applied, ED-18a hybrid af-packet plane implemented, live legs a.3-a.5 Phase 6) |
 | 33 | Management | IPsec Peering | path unknown | partial | docs/management/ipsec-peering.md (strongSwan kernel-family; VPP residual limits; live negotiation Phase 6) |
 | 34 | Management | AI Based Network Healing | path unknown | partial | docs/management/network-healing.md (opt-in agent-side counterpart, not the original backend automation; live remediation Phase 6) |
 | 35 | Management | High Availability | path unknown | partial | docs/management/high-availability.md (model+translation only; no live failover, ED-02) |

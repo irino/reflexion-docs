@@ -22,8 +22,9 @@ PostgreSQL + JSONB、または組み込みの SQLite データベースに
 組織トークンで登録し、承認を待ち、その後デバイスチャネルを
 開いたまま保持して、選択可能なルーティング制御プレーン
 （FRR または zebra-rs）と選択可能なデータプレーン（DPDK を
-使う VPP、AF_XDP を使う VPP、Linux カーネル、または
-cradle-rs eBPF）を使い、バックエンドが送る設定へホストを
+使う VPP、AF_XDP を使う VPP、DPDK LAN／af-packet WAN の
+ハイブリッド、Linux カーネル、または cradle-rs eBPF）を
+使い、バックエンドが送る設定へホストを
 収束させます。
 
 ![架空のデモデータを使った組織サマリー](assets/images/frontend-summary.png)
